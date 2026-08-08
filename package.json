@@ -1,0 +1,82 @@
+{
+  "name": "vscode-dev-toolkit",
+  "displayName": "VSCode Dev Toolkit",
+  "description": "Endpoint 定义跳转、OpenAPI 转 TypeScript、JSX 组件属性引用查找的合集插件。",
+  "version": "1.0.0",
+  "publisher": "local",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git@codeup.aliyun.com:65cc9280da628c389f0ae303/vscode-dev-toolkit.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact",
+    "onLanguage:json",
+    "onCommand:componentPropFinder.findReferences"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "goToEndpointDefinition.rebuildIndex",
+        "title": "Endpoint Definition: Rebuild Index"
+      },
+      {
+        "command": "openapiToTypescript.convert",
+        "title": "Convert OpenAPI to TypeScript"
+      },
+      {
+        "command": "openapiToTypescript.formatJson",
+        "title": "Format JSON String"
+      },
+      {
+        "command": "componentPropFinder.findReferences",
+        "title": "Find Same Imported Component by Prop"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "when": "resourceExtname == .json",
+          "command": "openapiToTypescript.convert",
+          "group": "navigation"
+        },
+        {
+          "command": "componentPropFinder.findReferences",
+          "when": "editorLangId == typescriptreact || editorLangId == javascriptreact",
+          "group": "navigation@50"
+        }
+      ],
+      "explorer/context": [
+        {
+          "when": "resourceExtname == .json",
+          "command": "openapiToTypescript.convert",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "tsc -p ./ && node --test"
+  },
+  "dependencies": {
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.90.0",
+    "@types/node": "^18.19.0",
+    "@vscode/vsce": "^3.9.2"
+  }
+}

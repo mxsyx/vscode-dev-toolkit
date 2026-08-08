@@ -1,0 +1,8 @@
+.git
+.vscode
+test
+demo
+scripts
+*.map
+tsconfig.json
+src
