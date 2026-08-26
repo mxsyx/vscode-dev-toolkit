@@ -2,7 +2,7 @@
   "name": "vscode-dev-toolkit",
   "displayName": "VSCode Dev Toolkit",
   "description": "Endpoint 定义跳转、OpenAPI 转 TypeScript、JSX 组件属性引用查找的合集插件。",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "local",
   "private": true,
   "repository": {
@@ -16,12 +16,12 @@
     "Other"
   ],
   "activationEvents": [
+    "onStartupFinished",
     "onLanguage:javascript",
     "onLanguage:javascriptreact",
     "onLanguage:typescript",
     "onLanguage:typescriptreact",
-    "onLanguage:json",
-    "onCommand:componentPropFinder.findReferences"
+    "onLanguage:json"
   ],
   "main": "./out/extension.js",
   "contributes": {

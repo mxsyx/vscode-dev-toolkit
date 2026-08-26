@@ -133,19 +133,17 @@ export function activate(context: vscode.ExtensionContext): void {
     },
   );
 
-  // 状态栏按钮：仅在 JSON 编辑器中显示
+  // 状态栏按钮：任意编辑器（含 Untitled）均显示
   const statusBarItem = vscode.window.createStatusBarItem(
     vscode.StatusBarAlignment.Right,
     100,
   );
   statusBarItem.text = "$(json) 格式化JSON";
-  statusBarItem.tooltip = "格式化当前文件中的JSON字符串";
+  statusBarItem.tooltip = "格式化当前文件或选区中的JSON字符串";
   statusBarItem.command = "openapiToTypescript.formatJson";
 
-  const isJsonEditor = (editor: vscode.TextEditor | undefined): boolean =>
-    editor?.document.languageId === "json";
-
-  if (isJsonEditor(vscode.window.activeTextEditor)) {
+  // 存在活动编辑器时显示，否则隐藏
+  if (vscode.window.activeTextEditor) {
     statusBarItem.show();
   }
 
@@ -153,10 +151,10 @@ export function activate(context: vscode.ExtensionContext): void {
   context.subscriptions.push(formatJsonCommand);
   context.subscriptions.push(statusBarItem);
 
-  // 监听活动编辑器变化，只在 JSON 编辑器中显示按钮
+  // 监听活动编辑器变化：有编辑器即显示按钮
   context.subscriptions.push(
     vscode.window.onDidChangeActiveTextEditor((editor) => {
-      if (isJsonEditor(editor)) {
+      if (editor) {
         statusBarItem.show();
       } else {
         statusBarItem.hide();
